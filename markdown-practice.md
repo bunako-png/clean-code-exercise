@@ -25,4 +25,10 @@ I noticed that the numbers are low, the highest being 3. I think that the code i
 
 ## Test coverage
 
+![The HTML coverage report for src/dice/dice.py: 100% coverage, 19 of 19 statements run, 0 missing](img/coverage.png)
+
+*Figure 1. Image of the dice coverage.*
+
+This is a saved copy of the dice coverage. I was able to obtain this by running the command `uv run poe coverage` in the terminal, and for the HTML browser version I used `uv run pytest --cov --cov-report=html`. This shows that all 19 statements were run and covered, and the green lines show all the lines ran.
+
 ## Diagrams
