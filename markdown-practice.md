@@ -32,3 +32,20 @@ I noticed that the numbers are low, the highest being 3. I think that the code i
 This is a saved copy of the dice coverage. I was able to obtain this by running the command `uv run poe coverage` in the terminal, and for the HTML browser version I used `uv run pytest --cov --cov-report=html`. This shows that all 19 statements were run and covered, and the green lines show all the lines ran.
 
 ## Diagrams
+
+```mermaid
+classDiagram
+Hand *-- Die
+  class Die {
+    + int sides
+    - Random _rng
+    + int value 
+    + roll()int 
+  }
+
+ class Hand {
+    +list dice
+    +roll() list
+    +total() int
+ }
+```
