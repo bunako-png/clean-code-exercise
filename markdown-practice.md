@@ -4,10 +4,26 @@
 
 `main()` creates a `Hand` object that makes 5 dice. The 5 dice will be rolled by `roll()` once at the same time. The values that are printed are generated randomly. Those values are then added together by `total()`, and the total is displayed.
 
+The dice file [`dice.py`](src/dice/dice.py) contains the dice class and the hand class.
+The main file [`__main__.py`](src/dice/__main__.py) starts the program by creating an instance of a Hand and rolling. Finally it will print the output of the dice rolled and the total sum values of the dice.
+
 ## The code
 
 - `Die`: This class is the die. It specifies that the die has 6 sides (by default) and that each side's value should be generated randomly. The possible values when rolled are 1 up to the number of sides.
 - `Hand`: This class creates the 5 dice that will be rolled once at the same time. Then it saves those values to a list. Then `total()` sums the values to produce a total.
+
+```python
+class Die:
+    def __init__(self, sides: int = 6, rng: random.Random | None = None) -> None:
+        if sides < 2:
+            raise ValueError(f"a die needs at least 2 sides, got {sides}")
+        self.sides = sides
+        self._rng = rng or random.Random()
+        self.value: int | None = None
+```
+
+In this code rng = random number generator. rng is important here because it decides how the number is picked. The code further states that if there is no random number generator then create a new random number generator.
+The tests use `FixedRandom` because you need to be able to have a pre-determined value that can be tested once, to see if the test passes or fails. If there was no `FixedRandom` then it would mean that the test would, on average, fail 5 times and then pass once.
 
 ## Measurements
 
