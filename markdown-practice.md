@@ -49,3 +49,12 @@ Hand *-- Die
     +total() int
  }
 ```
+
+```mermaid
+flowchart TD
+  A["Start main()"] --> B["Create a Hand()"]
+  B --> C["roll the dice"]
+  C --> D["loop through the dice values"]
+  D --> E["convert each as a string"]
+  E --> F["total the values and print values + total"]
+```
